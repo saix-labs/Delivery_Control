@@ -1,0 +1,11 @@
+# Documentos gerados
+documentos_gerados/
+
+# Ambientes Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Configurações locais
+.vscode/

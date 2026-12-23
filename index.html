@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Controle de Entregas | TI</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Biblioteca de geração de PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js"></script>
+
+    <!-- Biblioteca de criação de tabelas no PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/5.0.2/jspdf.plugin.autotable.min.js"></script>
+
+    <!-- Geração do documento -->
+    <script src="js/document.js" defer></script>
+
+    <!-- Código principal do sistema -->
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="cabecalho">
+            <img
+                src="assets/company_logo.png"
+                alt="Logotipo institucional"
+                class="logo"
+            >
+
+            <h1>Controle de Entregas</h1>
+            <p>Registro de entrega de materiais — TI</p>
+        </header>
+
+        <section class="formulario">
+
+            <h2>Dados da entrega</h2>
+
+            <div class="campo">
+                <label for="codigo-ean">Código EAN-13</label>
+
+                <input
+                    type="text"
+                    id="codigo-ean"
+                    placeholder="Leia ou digite o código de barras"
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="campo">
+                <label for="produto">Descrição do material</label>
+
+                <input
+                    type="text"
+                    id="produto"
+                    placeholder="Digite o nome do material"
+                >
+            </div>
+
+            <div class="campo">
+                <label for="solicitante">Nome do solicitante</label>
+
+                <input
+                    type="text"
+                    id="solicitante"
+                    placeholder="Digite o nome completo"
+                >
+            </div>
+
+            <button type="button" id="btn-gerar">
+                Gerar termo de entrega
+            </button>
+
+        </section>
+
+        <footer class="rodape">
+            <p>Controle de Materiais — Tecnologia da Informação</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
