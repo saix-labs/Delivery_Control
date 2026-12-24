@@ -1,4 +1,26 @@
 
+/* =========================================
+   CONTROLE DE ENTREGAS — IDENTIDADE VISUAL
+   ========================================= */
+
+/* Cores institucionais */
+:root {
+    --verde-principal: #24543f;
+    --verde-escuro: #193d2e;
+    --verde-hover: #1d4634;
+    --verde-suave: #eaf1ec;
+    --verde-borda: #d7e3da;
+
+    --fundo: #f3f6f4;
+    --branco: #ffffff;
+
+    --texto-principal: #29352e;
+    --texto-secundario: #718078;
+    --borda: #dce4df;
+
+    --sombra: 0 12px 40px rgba(31, 65, 47, 0.08);
+}
+
 /* Configurações gerais */
 * {
     margin: 0;
@@ -8,130 +30,289 @@
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #f3f5f4;
-    color: #333333;
+    background: var(--fundo);
+    color: var(--texto-principal);
+
     min-height: 100vh;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 30px 20px;
+
+    padding: 40px 20px;
 }
 
 /* Container principal */
 .container {
     width: 100%;
-    max-width: 650px;
-    background-color: #ffffff;
-    border-radius: 12px;
-    padding: 35px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.07);
+    max-width: 680px;
+
+    background: var(--branco);
+
+    border: 1px solid rgba(36, 84, 63, 0.07);
+    border-radius: 16px;
+
+    padding: 42px 46px 30px;
+
+    box-shadow: var(--sombra);
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Detalhe superior */
+.container::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 5px;
+
+    background: var(--verde-principal);
 }
 
 /* Cabeçalho */
 .cabecalho {
     text-align: center;
-    margin-bottom: 35px;
+    margin-bottom: 40px;
 }
 
+/* Logotipo */
 .logo {
-    max-width: 160px;
+    display: block;
+
+    max-width: 170px;
     max-height: 75px;
+
+    width: auto;
+    height: auto;
+
     object-fit: contain;
-    margin-bottom: 20px;
+
+    margin: 0 auto 22px;
 }
 
+/* Título */
 .cabecalho h1 {
-    color: #244c3a;
-    font-size: 25px;
-    margin-bottom: 8px;
+    color: var(--verde-escuro);
+
+    font-size: 27px;
+    font-weight: 700;
+
+    letter-spacing: -0.5px;
+
+    margin-bottom: 9px;
 }
 
+/* Subtítulo */
 .cabecalho p {
-    color: #777777;
+    color: var(--texto-secundario);
+
     font-size: 14px;
+    line-height: 1.5;
 }
 
 /* Formulário */
-.formulario h2 {
-    color: #244c3a;
-    font-size: 18px;
-    margin-bottom: 25px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #e5e9e6;
+.formulario {
+    width: 100%;
 }
 
+/* Título da seção */
+.formulario h2 {
+    color: var(--verde-principal);
+
+    font-size: 18px;
+    font-weight: 700;
+
+    margin-bottom: 27px;
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid var(--borda);
+}
+
+/* Campos */
 .campo {
     display: flex;
     flex-direction: column;
-    margin-bottom: 20px;
+
+    margin-bottom: 23px;
 }
 
+/* Rótulos */
 .campo label {
-    font-size: 14px;
-    font-weight: bold;
-    margin-bottom: 8px;
-    color: #444444;
+    font-size: 13px;
+    font-weight: 700;
+
+    color: #39483f;
+
+    margin-bottom: 9px;
 }
 
+/* Entradas */
 .campo input {
     width: 100%;
-    padding: 13px 14px;
-    border: 1px solid #d5dcd7;
-    border-radius: 7px;
+    height: 48px;
+
+    padding: 0 15px;
+
+    background: #fcfdfc;
+
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+
+    color: var(--texto-principal);
+
+    font-family: inherit;
     font-size: 14px;
+
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
 }
 
+/* Campo selecionado */
 .campo input:focus {
-    border-color: #244c3a;
-    box-shadow: 0 0 0 3px rgba(36, 76, 58, 0.10);
+    background: var(--branco);
+
+    border-color: var(--verde-principal);
+
+    box-shadow: 0 0 0 3px rgba(36, 84, 63, 0.11);
 }
 
+/* Texto de orientação */
 .campo input::placeholder {
-    color: #a0a0a0;
+    color: #a0aaa3;
+    font-size: 13px;
 }
 
-/* Botão */
+/* Botão principal */
 #btn-gerar {
+    display: block;
+
     width: 100%;
-    padding: 14px;
-    margin-top: 10px;
-    background-color: #244c3a;
-    color: #ffffff;
+    min-height: 50px;
+
+    padding: 14px 20px;
+    margin-top: 8px;
+
+    background: var(--verde-principal);
+    color: var(--branco);
+
     border: none;
-    border-radius: 7px;
-    font-size: 15px;
-    font-weight: bold;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
     cursor: pointer;
-    transition: background-color 0.2s;
+
+    transition:
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
 }
 
+/* Botão ao passar o mouse */
 #btn-gerar:hover {
-    background-color: #193728;
+    background: var(--verde-hover);
+
+    box-shadow: 0 5px 14px rgba(36, 84, 63, 0.17);
+
+    transform: translateY(-1px);
 }
 
+/* Botão pressionado */
 #btn-gerar:active {
-    transform: scale(0.99);
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* Foco por teclado */
+#btn-gerar:focus-visible {
+    outline: 3px solid rgba(36, 84, 63, 0.25);
+    outline-offset: 3px;
 }
 
 /* Rodapé */
 .rodape {
     text-align: center;
-    margin-top: 30px;
-    padding-top: 20px;
-    border-top: 1px solid #eeeeee;
+
+    margin-top: 32px;
+    padding-top: 21px;
+
+    border-top: 1px solid #edf0ed;
 }
 
+/* Texto do rodapé */
 .rodape p {
-    color: #999999;
+    color: #89948d;
+
     font-size: 12px;
+    line-height: 1.5;
 }
 
-/* Ajustes para telas menores */
+/* =========================================
+   RESPONSIVIDADE
+   ========================================= */
+
 @media (max-width: 600px) {
+
+    body {
+        padding: 20px 14px;
+        align-items: flex-start;
+    }
+
     .container {
-        padding: 25px 20px;
+        padding: 34px 23px 25px;
+        border-radius: 13px;
+    }
+
+    .cabecalho {
+        margin-bottom: 32px;
+    }
+
+    .cabecalho h1 {
+        font-size: 23px;
+    }
+
+    .cabecalho p {
+        font-size: 13px;
+    }
+
+    .formulario h2 {
+        font-size: 17px;
+        margin-bottom: 23px;
+    }
+
+    .campo {
+        margin-bottom: 21px;
+    }
+
+    .campo input {
+        height: 47px;
+    }
+
+    #btn-gerar {
+        min-height: 49px;
+    }
+
+    .rodape {
+        margin-top: 27px;
+    }
+}
+
+/* Telas muito pequenas */
+@media (max-width: 360px) {
+
+    .container {
+        padding: 30px 18px 23px;
     }
 
     .cabecalho h1 {
