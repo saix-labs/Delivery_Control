@@ -84,15 +84,15 @@ body {
 .logo {
     display: block;
 
-    max-width: 170px;
-    max-height: 75px;
-
-    width: auto;
-    height: auto;
+    width: 250px !important;
+    height: 100px !important;
 
     object-fit: contain;
 
     margin: 0 auto 22px;
+
+    outline: 3px solid red;
+    background-color: yellow;
 }
 
 /* Título */
