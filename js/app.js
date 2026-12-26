@@ -133,6 +133,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // Coloca o cursor automaticamente no primeiro campo
-    campoEan.focus();
+    requestAnimationFrame(() => {
+        campoEan.focus({ preventScroll: true });
+    });
 
 });

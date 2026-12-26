@@ -296,6 +296,7 @@ body {
     border-radius: 8px;
 
     color: var(--texto-principal);
+    caret-color: var(--verde-principal);
 
     font-family: inherit;
     font-size: 14px;
