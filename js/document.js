@@ -141,7 +141,7 @@ async function gerarDocumento(dadosEntrega) {
 
     posicaoY += 10;
 
-    // 01 - Identificação do material
+        // 01 - Identificação do material
     function adicionarSecao(titulo) {
 
         documento.setFont("helvetica", "bold");
@@ -179,9 +179,9 @@ async function gerarDocumento(dadosEntrega) {
         ],
 
         columnStyles: {
-            0: { cellWidth: 55 },
-            1: { cellWidth: 75 },
-            2: { cellWidth: 20, halign: "center" }
+            0: { cellWidth: 45 },
+            1: { cellWidth: 65 },
+            2: { cellWidth: 40, halign: "center" }
         },
 
         styles: {
