@@ -134,7 +134,7 @@ def gerar_documento(dados_entrega):
         )
     )
 
-    # Identificação do material
+        # Identificação do material
     elementos.append(
         Paragraph("01 — IDENTIFICAÇÃO DO MATERIAL", secao)
     )
@@ -142,17 +142,19 @@ def gerar_documento(dados_entrega):
     dados_material = [
         [
             Paragraph("<b>Código EAN-13</b>", texto),
-            Paragraph("<b>Descrição do material</b>", texto)
+            Paragraph("<b>Descrição do material</b>", texto),
+            Paragraph("<b>Quantidade</b>", texto)
         ],
         [
             Paragraph(dados_entrega["codigo_ean"], texto),
-            Paragraph(dados_entrega["produto"], texto)
+            Paragraph(dados_entrega["produto"], texto),
+            Paragraph(str(dados_entrega["quantidade"]), texto)
         ]
     ]
 
     tabela_material = Table(
         dados_material,
-        colWidths=[65 * mm, 85 * mm]
+        colWidths=[55 * mm, 75 * mm, 20 * mm]
     )
 
     tabela_material.setStyle(TableStyle([
