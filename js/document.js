@@ -167,19 +167,21 @@ async function gerarDocumento(dadosEntrega) {
         tableWidth: 150,
 
         head: [
-            ["Código EAN-13", "Descrição do material"]
+            ["Código EAN-13", "Descrição do material", "Quantidade"]
         ],
 
         body: [
             [
                 dadosEntrega.codigo_ean,
-                dadosEntrega.produto
+                dadosEntrega.produto,
+                dadosEntrega.quantidade
             ]
         ],
 
         columnStyles: {
-            0: { cellWidth: 65 },
-            1: { cellWidth: 85 }
+            0: { cellWidth: 55 },
+            1: { cellWidth: 75 },
+            2: { cellWidth: 20, halign: "center" }
         },
 
         styles: {

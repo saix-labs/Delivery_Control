@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const campoEan = document.getElementById("codigo-ean");
     const campoProduto = document.getElementById("produto");
+    const campoQuantidade = document.getElementById("quantidade");
     const campoSolicitante = document.getElementById("solicitante");
     const botaoGerar = document.getElementById("btn-gerar");
 
@@ -26,6 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const codigoEan = campoEan.value.trim();
         const produto = campoProduto.value.trim();
+        const quantidade = campoQuantidade.value.trim();
         const solicitante = campoSolicitante.value.trim();
 
         if (!codigoEan) {
@@ -40,6 +42,16 @@ document.addEventListener("DOMContentLoaded", () => {
             return null;
         }
 
+        if (
+            !quantidade ||
+            !Number.isInteger(Number(quantidade)) ||
+            Number(quantidade) < 1
+        ) {
+            alert("Informe uma quantidade inteira maior que zero.");
+            campoQuantidade.focus();
+            return null;
+        }
+
         if (!solicitante) {
             alert("Informe o nome do solicitante.");
             campoSolicitante.focus();
@@ -49,6 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return {
             codigo_ean: codigoEan,
             produto: produto,
+            quantidade: Number(quantidade),
             solicitante: solicitante
         };
     }
@@ -88,12 +101,38 @@ document.addEventListener("DOMContentLoaded", () => {
     // Segundo campo: Nome do Produto
     configurarAvanco(
         campoProduto,
-        campoSolicitante,
+        campoQuantidade,
         "Informe o nome do produto."
     );
 
 
-    // Terceiro campo: Nome do Solicitante
+    // Terceiro campo: Quantidade
+    campoQuantidade.addEventListener("keydown", (evento) => {
+
+        if (!ehEnter(evento)) {
+            return;
+        }
+
+        evento.preventDefault();
+
+        const quantidade = campoQuantidade.value.trim();
+
+        if (
+            !quantidade ||
+            !Number.isInteger(Number(quantidade)) ||
+            Number(quantidade) < 1
+        ) {
+            alert("Informe uma quantidade inteira maior que zero.");
+            campoQuantidade.focus();
+            return;
+        }
+
+        campoSolicitante.focus();
+
+    });
+
+
+    // Quarto campo: Nome do Solicitante
     campoSolicitante.addEventListener("keydown", (evento) => {
 
         if (!ehEnter(evento)) {
