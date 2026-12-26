@@ -5,39 +5,55 @@
    ============================================= */
 
 
+
 /* =============================================
-   1. PALETA DE CORES
+   1. PALETA DE CORES — SAIX INTELLIGENCE
    ============================================= */
 
 :root {
-    --verde-principal: #24543f;
-    --verde-escuro: #193d2e;
-    --verde-profundo: #143225;
-    --verde-medio: #347352;
-    --verde-hover: #2d684a;
+    /* Identidade institucional */
+    --azul-principal: #36A9E1;
+    --azul-escuro: #174B6B;
+    --azul-profundo: #10374F;
+    --azul-hover: #2388BB;
 
-    --verde-suave: #e8f0e9;
-    --verde-claro: #f0f5f1;
-    --verde-superficie: #e5eee7;
-    --verde-borda: #cbdacf;
+    --laranja-acento: #F4A261;
 
-    --fundo: #e5ede7;
-    --fundo-secundario: #edf3ee;
+    /* Compatibilidade com as regras CSS existentes */
+    --verde-principal: var(--azul-principal);
+    --verde-escuro: var(--azul-escuro);
+    --verde-profundo: var(--azul-profundo);
+    --verde-medio: var(--laranja-acento);
+    --verde-hover: var(--azul-hover);
 
-    --branco: #ffffff;
-    --superficie: #f5f9f6;
+    /* Superfícies */
+    --verde-suave: #E8F4FA;
+    --verde-claro: #F1F8FC;
+    --verde-superficie: #E5F1F8;
+    --verde-borda: #C8DCE8;
 
-    --texto-principal: #263a2e;
-    --texto-secundario: #687b6e;
-    --texto-claro: #dce9df;
+    /* Fundo */
+    --fundo: #E8F0F5;
+    --fundo-secundario: #F1F6FA;
 
-    --borda: #d2dfd5;
+    --branco: #FFFFFF;
+    --superficie: #F8FBFD;
+
+    /* Tipografia */
+    --texto-principal: #263B4A;
+    --texto-secundario: #6F8290;
+    --texto-claro: #DDECF5;
+
+    /* Bordas e sombras */
+    --borda: #D3E1E9;
 
     --sombra:
-        0 18px 50px rgba(25, 61, 46, 0.12);
+        0 18px 50px rgba(23, 75, 107, 0.13);
 
+    /* Transições */
     --transicao: 0.25s ease;
 }
+
 
 
 /* =============================================
