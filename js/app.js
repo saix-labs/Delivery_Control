@@ -6,7 +6,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const campoSolicitante = document.getElementById("solicitante");
     const botaoGerar = document.getElementById("btn-gerar");
 
+    let gerandoDocumento = false;
 
+
+    // Obtém e valida os dados da entrega
     function obterDadosEntrega() {
 
         const codigoEan = campoEan.value.trim();
@@ -14,13 +17,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const solicitante = campoSolicitante.value.trim();
 
         if (!codigoEan) {
-            alert("Informe o código EAN-13.");
+            alert("Informe o código de barras.");
             campoEan.focus();
             return null;
         }
 
         if (!produto) {
-            alert("Informe a descrição do material.");
+            alert("Informe o nome do produto.");
             campoProduto.focus();
             return null;
         }
@@ -39,7 +42,66 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-    botaoGerar.addEventListener("click", () => {
+    // Avança para o próximo campo ao pressionar Enter
+    function configurarAvanco(campoAtual, proximoCampo, mensagemErro) {
+
+        campoAtual.addEventListener("keydown", (evento) => {
+
+            if (evento.key !== "Enter") {
+                return;
+            }
+
+            evento.preventDefault();
+
+            if (!campoAtual.value.trim()) {
+                alert(mensagemErro);
+                campoAtual.focus();
+                return;
+            }
+
+            proximoCampo.focus();
+
+        });
+    }
+
+
+    // Primeiro campo: Código de Barras
+    configurarAvanco(
+        campoEan,
+        campoProduto,
+        "Informe o código de barras."
+    );
+
+
+    // Segundo campo: Nome do Produto
+    configurarAvanco(
+        campoProduto,
+        campoSolicitante,
+        "Informe o nome do produto."
+    );
+
+
+    // Terceiro campo: Nome do Solicitante
+    campoSolicitante.addEventListener("keydown", (evento) => {
+
+        if (evento.key !== "Enter") {
+            return;
+        }
+
+        evento.preventDefault();
+
+        // Aciona a geração do documento
+        botaoGerar.click();
+
+    });
+
+
+    // Geração do documento
+    botaoGerar.addEventListener("click", async () => {
+
+        if (gerandoDocumento) {
+            return;
+        }
 
         const dadosEntrega = obterDadosEntrega();
 
@@ -47,8 +109,30 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        gerarDocumento(dadosEntrega);
+        gerandoDocumento = true;
+        botaoGerar.disabled = true;
+
+        try {
+
+            await gerarDocumento(dadosEntrega);
+
+        } catch (erro) {
+
+            console.error("Erro ao gerar documento:", erro);
+
+            alert("Não foi possível gerar o documento. Tente novamente.");
+
+        } finally {
+
+            gerandoDocumento = false;
+            botaoGerar.disabled = false;
+
+        }
 
     });
+
+
+    // Coloca o cursor automaticamente no primeiro campo
+    campoEan.focus();
 
 });
