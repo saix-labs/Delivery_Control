@@ -9,6 +9,18 @@ document.addEventListener("DOMContentLoaded", () => {
     let gerandoDocumento = false;
 
 
+    // Identifica o pressionamento da tecla Enter
+    function ehEnter(evento) {
+
+        return (
+            evento.key === "Enter" ||
+            evento.code === "NumpadEnter" ||
+            evento.keyCode === 13
+        );
+
+    }
+
+
     // Obtém e valida os dados da entrega
     function obterDadosEntrega() {
 
@@ -47,7 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         campoAtual.addEventListener("keydown", (evento) => {
 
-            if (evento.key !== "Enter") {
+            if (!ehEnter(evento)) {
                 return;
             }
 
@@ -84,7 +96,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Terceiro campo: Nome do Solicitante
     campoSolicitante.addEventListener("keydown", (evento) => {
 
-        if (evento.key !== "Enter") {
+        if (!ehEnter(evento)) {
             return;
         }
 
