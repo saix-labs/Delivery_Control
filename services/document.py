@@ -154,7 +154,7 @@ def gerar_documento(dados_entrega):
 
     tabela_material = Table(
         dados_material,
-        colWidths=[55 * mm, 75 * mm, 20 * mm]
+        colWidths=[50 * mm, 70 * mm, 30 * mm]
     )
 
     tabela_material.setStyle(TableStyle([
