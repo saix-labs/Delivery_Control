@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,7 +6,7 @@
 
     <title>Controle de Entregas | TI</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=2">
 
     <!-- Biblioteca de geração de PDF -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/3.0.3/jspdf.umd.min.js"></script>
@@ -16,10 +15,10 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/5.0.2/jspdf.plugin.autotable.min.js"></script>
 
     <!-- Geração do documento -->
-    <script src="js/document.js" defer></script>
+    <script src="js/document.js?v=3" defer></script>
 
     <!-- Código principal do sistema -->
-    <script src="js/app.js?v=2" defer></script>
+    <script src="js/app.js?v=3" defer></script>
 </head>
 
 <body>
@@ -86,6 +85,11 @@
                 >
             </div>
 
+            <button type="button" id="btn-assinaturas">
+                Coletar assinaturas
+                <span id="check-assinaturas" class="check-assinaturas" role="img" aria-label="Assinaturas coletadas" hidden>&#10003;</span>
+            </button>
+
             <button type="button" id="btn-gerar">
                 Gerar termo de entrega
             </button>
@@ -97,6 +101,23 @@
         </footer>
 
     </main>
+
+    <!-- Tela de coleta de assinaturas -->
+    <dialog id="tela-assinatura" class="tela-assinatura" aria-labelledby="titulo-assinatura">
+
+        <h2 id="titulo-assinatura" aria-live="polite">Assinatura do solicitante</h2>
+
+        <p id="aviso-assinatura" class="aviso-assinatura">Assine no espaço abaixo.</p>
+
+        <canvas id="canvas-assinatura" aria-label="Área de assinatura"></canvas>
+
+        <div class="acoes-assinatura">
+            <button type="button" id="btn-voltar">Voltar</button>
+            <button type="button" id="btn-refazer">Refazer</button>
+            <button type="button" id="btn-confirmar">Confirmar assinatura</button>
+        </div>
+
+    </dialog>
 
 </body>
 </html>

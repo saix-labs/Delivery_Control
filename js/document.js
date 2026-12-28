@@ -167,7 +167,7 @@ async function gerarDocumento(dadosEntrega) {
         tableWidth: 150,
 
         head: [
-            ["Código EAN-13", "Descrição do material", "Quantidade"]
+            ["Código de barras", "Descrição do material", "Quantidade"]
         ],
 
         body: [
@@ -226,7 +226,7 @@ async function gerarDocumento(dadosEntrega) {
         body: [
             [
                 {
-                    content: "Nome: " + dadosEntrega.solicitante,
+                    content: dadosEntrega.solicitante,
                     styles: {
                         fontStyle: "normal"
                     }
@@ -310,7 +310,38 @@ async function gerarDocumento(dadosEntrega) {
         { align: "center" }
     );
 
-    posicaoY += 12;
+    const assinaturas = dadosEntrega.assinaturas;
+
+    // Mais altura quando há assinaturas digitais
+    posicaoY += assinaturas ? 20 : 12;
+
+    // Imagens das assinaturas, centralizadas sobre cada linha
+    function inserirAssinatura(imagem, centro) {
+
+        const propriedades = documento.getImageProperties(imagem);
+
+        const proporcao = Math.min(
+            (larguraColuna - 16) / propriedades.width,
+            17 / propriedades.height
+        );
+
+        const largura = propriedades.width * proporcao;
+        const altura = propriedades.height * proporcao;
+
+        documento.addImage(
+            imagem,
+            "PNG",
+            centro - largura / 2,
+            posicaoY - altura - 0.5,
+            largura,
+            altura
+        );
+    }
+
+    if (assinaturas) {
+        inserirAssinatura(assinaturas.solicitante, centroSolicitante);
+        inserirAssinatura(assinaturas.gestor, centroGestor);
+    }
 
     // Linhas para assinatura
     documento.setDrawColor(85, 85, 85);
@@ -352,36 +383,6 @@ async function gerarDocumento(dadosEntrega) {
 
     posicaoY += 8;
 
-    documento.text(
-        "Data: ____/____/________",
-        centroSolicitante,
-        posicaoY,
-        { align: "center" }
-    );
-
-    documento.text(
-        "Data: ____/____/________",
-        centroGestor,
-        posicaoY,
-        { align: "center" }
-    );
-
-    posicaoY += 8;
-
-    documento.text(
-        "Hora: ____:____",
-        centroSolicitante,
-        posicaoY,
-        { align: "center" }
-    );
-
-    documento.text(
-        "Hora: ____:____",
-        centroGestor,
-        posicaoY,
-        { align: "center" }
-    );
-
     // Data e hora de geração
     posicaoY += 18;
 
@@ -407,12 +408,30 @@ async function gerarDocumento(dadosEntrega) {
         posicaoY
     );
 
-    // Nome do arquivo
-    const identificador = agora.toISOString()
-        .replace(/[-:T.Z]/g, "")
-        .slice(0, 17);
+    // Nome do arquivo: PRIMEIRONOME_INICIALDOSOBRENOME_DD_MM_AAAA
+    const partesNome = dadosEntrega.solicitante
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")     // remove acentos
+        .toUpperCase()
+        .replace(/[^A-Z0-9\s]/g, "")          // remove caracteres especiais
+        .split(/\s+/)
+        .filter(Boolean);
 
-    const nomeArquivo = `entrega_${identificador}.pdf`;
+    const primeiroNome = partesNome[0] || "ENTREGA";
+
+    // Inicial do último sobrenome, ignorando sufixos como "Junior" ou "Neto"
+    const sobrenomes = partesNome
+        .slice(1)
+        .filter((parte) => !["JUNIOR", "JR", "FILHO", "NETO", "SOBRINHO"].includes(parte));
+
+    const inicial = sobrenomes.length ? sobrenomes[sobrenomes.length - 1][0] : "";
+
+    const dia = String(agora.getDate()).padStart(2, "0");
+    const mes = String(agora.getMonth() + 1).padStart(2, "0");
+
+    const nomeArquivo = [primeiroNome, inicial, dia, mes, agora.getFullYear()]
+        .filter(Boolean)
+        .join("_") + ".pdf";
 
     // Download no próprio navegador
     documento.save(nomeArquivo);

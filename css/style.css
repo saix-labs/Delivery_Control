@@ -563,3 +563,162 @@ body {
 /* =============================================
    FIM DA IDENTIDADE VISUAL
    ============================================= */
+
+
+/* =============================================
+   11. ASSINATURAS DIGITAIS
+   ============================================= */
+
+/* Botão laranja: mesmas medidas do botão "Gerar termo de entrega" */
+
+#btn-assinaturas {
+    display: block;
+    width: 100%;
+    min-height: 51px;
+    padding: 14px 20px;
+    margin-top: 8px;
+    position: relative;
+    background: var(--laranja-acento);
+    color: var(--branco);
+    border: 1px solid rgba(20, 50, 37, 0.25);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(25, 61, 46, 0.17);
+    transition:
+        filter var(--transicao),
+        box-shadow var(--transicao),
+        transform var(--transicao);
+}
+
+#btn-assinaturas:hover {
+    filter: brightness(0.95);
+    box-shadow: 0 7px 17px rgba(25, 61, 46, 0.22);
+    transform: translateY(-2px);
+}
+
+#btn-assinaturas:active {
+    transform: translateY(0);
+}
+
+#btn-assinaturas:focus-visible {
+    outline: 3px solid rgba(244, 162, 97, 0.45);
+    outline-offset: 4px;
+}
+
+/* Bolinha azul de confere */
+
+.check-assinaturas {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--branco);
+    background: var(--azul-principal);
+    color: var(--branco);
+    font-size: 13px;
+    line-height: 20px;
+}
+
+.check-assinaturas[hidden] {
+    display: none;
+}
+
+/* Tela de assinatura */
+
+.tela-assinatura {
+    margin: auto;
+    width: min(640px, calc(100% - 24px));
+    max-height: calc(100% - 24px);
+    padding: 22px;
+    background: var(--branco);
+    color: var(--texto-principal);
+    border: 0;
+    border-radius: 15px;
+    box-shadow: var(--sombra);
+}
+
+.tela-assinatura[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.tela-assinatura::backdrop {
+    background: rgba(16, 55, 79, 0.55);
+}
+
+.tela-assinatura h2 {
+    color: var(--azul-escuro);
+    font-size: 19px;
+    text-align: center;
+}
+
+.aviso-assinatura {
+    color: var(--texto-secundario);
+    font-size: 13px;
+    text-align: center;
+}
+
+#canvas-assinatura {
+    display: block;
+    width: 100%;
+    height: 260px;
+    min-height: 130px;
+    flex-shrink: 1;
+    background: var(--branco);
+    border: 2px dashed var(--borda);
+    border-radius: 9px;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.acoes-assinatura {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.acoes-assinatura button {
+    flex: 1 1 130px;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    background: var(--superficie);
+    color: var(--azul-escuro);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.acoes-assinatura #btn-confirmar {
+    background: var(--azul-escuro);
+    color: var(--branco);
+}
+
+@media (max-width: 600px) {
+
+    #btn-assinaturas {
+        min-height: 49px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    #btn-assinaturas {
+        font-size: 13px;
+        padding: 13px 40px 13px 12px;
+    }
+
+    .tela-assinatura {
+        padding: 14px;
+    }
+}
